@@ -9,6 +9,7 @@ import 'package:test/test.dart';
 void pTest<T>(
   String description, {
   int? runCount,
+  Predicate<T>? skipIf,
   required Generator<T> generateInput,
   required Body<T> body,
 }) async {
@@ -23,7 +24,9 @@ void pTest<T>(
     while (inputs.moveNext()) {
       final input = inputs.current;
 
-      final doesPass = await doesPassFun(input);
+      final doesPass = skipIf == null
+          ? await doesPassFun(input)
+          : (skipIf(input) || await doesPassFun(input));
 
       if (!doesPass) {
         stderr.writeln('Fails for input: $input');
@@ -35,6 +38,7 @@ void pTest<T>(
 
 typedef Generator<T> = T Function(Random random);
 typedef Body<T> = FutureOr<void> Function(T input);
+typedef Predicate<T> = bool Function(T input);
 
 typedef _DoesPassFun<T> = Future<bool> Function(T input);
 
