@@ -1,3 +1,7 @@
+## 0.3.0
+
+- Added `skipIf` parameter.
+
 ## 0.2.0
 
 - Added `.uuidV4` extension on `random`.
